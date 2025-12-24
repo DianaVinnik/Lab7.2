@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Массивы с map</title>
+</head>
+<body>
+    <h2>Массив: [1, 2, 0, 7, 12, 7, "LOVE", -7, 8]</h2>
+
+    <h3>1. Квадраты чисел</h3>
+    <button onclick="test1()">Возвести в квадрат</button>
+    <div id="res1"></div>
+
+    <h3>2. Удвоение элементов</h3>
+    <button onclick="test2()">Удвоить все числа</button>
+    <div id="res2"></div>
+
+    <h3>3. Первые буквы строк</h3>
+    <button onclick="test3()">Извлечь первые буквы</button>
+    <div id="res3"></div>
+
+    <h3>4. Добавление префикса</h3>
+    <button onclick="test4()">Добавить "pre_" к строкам</button>
+    <div id="res4"></div>
+
+    <h3>5. Числа в строки</h3>
+    <button onclick="test5()">Преобразовать числа в строки</button>
+    <div id="res5"></div>
+
+    <script>
+        const arr = [1, 2, 0, 7, 12, 7, "LOVE", -7, 8];
+        
+        // 1
+        function squareNumbers(array) {
+            return array.map(element => 
+                typeof element == "number" ? element * element : element
+            );
+        }
+        
+        function test1() {
+            const result = squareNumbers(arr);
+            document.getElementById("res1").innerHTML = 
+                "Квадраты: " + JSON.stringify(result);
+        }
+        
+        // 2
+        function doubleElements(array) {
+            return array.map(element => 
+                typeof element == "number" ? element * 2 : element
+            );
+        }
+        
+        function test2() {
+            const result = doubleElements(arr);
+            document.getElementById("res2").innerHTML = 
+                "Удвоенные: " + JSON.stringify(result);
+        }
+        
+        // 3
+        function getFirstLetters(array) {
+            return array
+                .filter(element => typeof element == "string")
+                .map(str => str[0]);
+        }
+        
+        function test3() {
+            const result = getFirstLetters(arr);
+            document.getElementById("res3").innerHTML = 
+                "Первые буквы: " + JSON.stringify(result);
+        }
+        
+        // 4
+        function addPrefix(array, prefix) {
+            return array.map(element => 
+                typeof element == "string" ? prefix + element : element
+            );
+        }
+        
+        function test4() {
+            const result = addPrefix(arr, "pre_");
+            document.getElementById("res4").innerHTML = 
+                "С префиксом: " + JSON.stringify(result);
+        }
+        
+        // 5
+        function numbersToStrings(array) {
+            return array.map(element => 
+                typeof element == "number" ? String(element) : element
+            );
+        }
+        
+        function test5() {
+            const result = numbersToStrings(arr);
+            document.getElementById("res5").innerHTML = 
+                "Числа как строки: " + JSON.stringify(result);
+        }
+    </script>
+</body>
+</html>
